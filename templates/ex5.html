@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Exercício 5{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>Exercício 5 — Aprovado / Reprovado</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Aluno</th>
+                <th>Nota</th>
+                <th>Situação</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for aluno in alunos %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ aluno.nome }}</td>
+                <td>{{ aluno.nota }}</td>
+                <td>
+                    {% if aluno.nota >= 7 %}
+                    <span class="aprovado">Aprovado</span>
+                    {% else %}
+                    <span class="reprovado">Reprovado</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
